@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід та Реєстрація | Центр Відновлення</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❖</span> ВІДНОВЛЕННЯ
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="chatbot.html">Віртуальний Асистент</a></li>
+                <li><a href="services.html">Послуги</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container page-content"
+        style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 120px;">
+        <div class="wizard-wrapper" style="width: 100%; max-width: 450px; padding: 40px;">
+            <div class="text-center mb-md">
+                <span class="logo-icon" style="font-size: 3rem; margin-bottom: 16px; display: block;">❖</span>
+            </div>
+
+            <div class="auth-tabs" style="display: flex; margin-bottom: 24px; border-bottom: 1px solid var(--border);">
+                <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Вхід</button>
+                <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Реєстрація</button>
+            </div>
+
+            <div id="auth-alert"
+                style="display: none; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; text-align: center;">
+            </div>
+
+            <!-- Форма входу -->
+            <form id="login-form">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-heading);">Логін</label>
+                    <input type="text" id="login-username" class="form-input" style="width: 100%;"
+                        placeholder="Напр., Олександр" required>
+                </div>
+                <div style="margin-bottom: 32px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-heading);">Пароль</label>
+                    <input type="password" id="login-password" class="form-input" style="width: 100%;"
+                        placeholder="Введіть ваш пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center;">Увійти до
+                    системи</button>
+            </form>
+
+            <!-- Форма реєстрації -->
+            <form id="register-form" style="display: none;">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-heading);">Придумайте
+                        логін</label>
+                    <input type="text" id="reg-username" class="form-input" style="width: 100%;"
+                        placeholder="Напр., Віктор99" required minlength="3">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-heading);">Ваш статус
+                        (опціонально)</label>
+                    <select id="reg-role" class="form-input" style="width: 100%;">
+                        <option value="veteran">Ветеран / Військовослужбовець</option>
+                        <option value="family">Член родини</option>
+                        <option value="volunteer">Волонтер</option>
+                        <option value="doctor">Медичний фахівець</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-heading);">Пароль</label>
+                    <input type="password" id="reg-password" class="form-input" style="width: 100%;"
+                        placeholder="Мінімум 6 символів" required minlength="6">
+                </div>
+                <div style="margin-bottom: 32px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-heading);">Підтвердження
+                        пароля</label>
+                    <input type="password" id="reg-password-confirm" class="form-input" style="width: 100%;"
+                        placeholder="Повторіть пароль" required>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: 100%; text-align: center;">Створити
+                    акаунт</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">❖</span> ВІДНОВЛЕННЯ
+                <p>Платформа підтримки ветеранів.</p>
+            </div>
+            <p class="copyright">&copy; 2026 Всі права захищено.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabReg = document.getElementById('tab-register');
+            const alertBox = document.getElementById('auth-alert');
+
+            alertBox.style.display = 'none';
+
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                regForm.style.display = 'none';
+                tabLogin.classList.add('active');
+                tabReg.classList.remove('active');
+            } else {
+                loginForm.style.display = 'none';
+                regForm.style.display = 'block';
+                tabReg.classList.add('active');
+                tabLogin.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Порівняння | Центр Відновлення</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❖</span> ВІДНОВЛЕННЯ
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="chatbot.html">Віртуальний Асистент</a></li>
+                <li><a href="services.html">Послуги</a></li>
+                <li><a href="comparison.html" class="active">Порівняння</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page-header">
+        <div class="container text-center">
+            <h1 class="page-title">Порівняння центрів</h1>
+            <p class="page-subtitle">Виберіть найкращий варіант реабілітації на основі ключових критеріїв.</p>
+        </div>
+    </main>
+
+    <section class="container mb-lg">
+        
+        <div class="filters">
+            <select id="region-filter" class="form-select">
+                <option value="all">Всі регіони</option>
+                <option value="kyiv">Київ та область</option>
+                <option value="lviv">Львів та область</option>
+                <option value="dnipro">Дніпро та область</option>
+            </select>
+            <select id="type-filter" class="form-select">
+                <option value="all">Всі типи реабілітації</option>
+                <option value="physical">Фізична (Протезування)</option>
+                <option value="psycho">Психологічна</option>
+                <option value="social">Соціальна</option>
+                <option value="complex">Комплексна</option>
+            </select>
+            <input type="text" id="search-input" class="form-input" placeholder="Пошук центру...">
+        </div>
+
+        <div class="table-container">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Назва закладу</th>
+                        <th>Тип допомоги</th>
+                        <th>Локація</th>
+                        <th>Тривалість курсу</th>
+                        <th>Проживання</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr data-region="lviv" data-type="physical">
+                        <td><strong>Superhumans Center</strong><br><span class="text-sm text-muted">Спеціалізована клініка</span></td>
+                        <td><span class="badge blue-glow">Протезування</span></td>
+                        <td>Львівська обл.</td>
+                        <td>Індивідуально</td>
+                        <td><span class="status positive">Забезпечується</span></td>
+                        <td><button class="btn btn-sm btn-primary btn-details" data-id="superhumans">Деталі</button></td>
+                    </tr>
+                    <tr data-region="lviv" data-type="complex">
+                        <td><strong>Національний реабілітаційний центр "Незламні"</strong><br><span class="text-sm text-muted">Державна програма</span></td>
+                        <td><span class="badge">Комплексна</span></td>
+                        <td>Львів</td>
+                        <td>21-45 днів</td>
+                        <td><span class="status positive">Забезпечується</span></td>
+                        <td><button class="btn btn-sm btn-primary btn-details" data-id="unbroken">Деталі</button></td>
+                    </tr>
+                    <tr data-region="kyiv" data-type="psycho">
+                        <td><strong>Центр психічного здоров'я та реабілітації "Лісова Поляна"</strong><br><span class="text-sm text-muted">Міністерство охорони здоров'я</span></td>
+                        <td><span class="badge green-glow">Психологічна</span></td>
+                        <td>Київська обл.</td>
+                        <td>14-21 день</td>
+                        <td><span class="status positive">Забезпечується</span></td>
+                        <td><button class="btn btn-sm btn-primary btn-details" data-id="lisova">Деталі</button></td>
+                    </tr>
+                    <tr data-region="dnipro" data-type="social">
+                        <td><strong>Реабілітаційний центр "Шлях додому"</strong><br><span class="text-sm text-muted">Громадська організація</span></td>
+                        <td><span class="badge purple-glow">Соціальна</span></td>
+                        <td>Дніпро</td>
+                        <td>До 6 місяців</td>
+                        <td><span class="status negative">Немає</span></td>
+                        <td><button class="btn btn-sm btn-primary btn-details" data-id="shlyah">Деталі</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Модальне вікно для деталей -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title" style="margin-bottom: 16px;">Назва</h2>
+            <p id="modal-desc" style="margin-bottom: 24px; color: var(--text-body);">Опис</p>
+            <a href="#" id="modal-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Дізнатись більше</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">❖</span> ВІДНОВЛЕННЯ
+                <p>Платформа підтримки ветеранів.</p>
+            </div>
+            <p class="copyright">&copy; 2026 Всі права захищено.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

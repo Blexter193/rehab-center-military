@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підбір допомоги | Центр Відновлення</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❖</span> ВІДНОВЛЕННЯ
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="questionnaire.html" class="active">Підбір допомоги</a></li>
+                <li><a href="services.html">Послуги</a></li>
+                <li><a href="comparison.html">Порівняння</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page-header" style="border-bottom: none; padding-bottom: 20px;">
+        <div class="container text-center">
+            <span class="badge blue-glow">Рекомендаційна система</span>
+            <h1 class="page-title">Індивідуальний підбір</h1>
+            <p class="page-subtitle">Дайте відповідь на кілька запитань, і ми порадимо найкращий центр або фахівця саме для вас.</p>
+        </div>
+    </main>
+
+    <section class="container mb-lg">
+        <div class="wizard-wrapper">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar" style="width: 33%"></div>
+            </div>
+            
+            <div id="question-container" class="wizard-step">
+                <!-- Контент генерується через JS -->
+            </div>
+            
+            <div id="results-container" class="wizard-results" style="display: none;">
+                <!-- Контент генерується через JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">❖</span> ВІДНОВЛЕННЯ
+                <p>Платформа підтримки ветеранів.</p>
+            </div>
+            <p class="copyright">&copy; 2026 Всі права захищено.</p>
+        </div>
+    </footer>
+    <script src="js/questionnaire.js"></script>
+</body>
+</html>
